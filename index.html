@@ -16,13 +16,13 @@
 
   <style>
     body {
-      background-color: #0a0c10;
+      background-color: #202733;
       color: #e2e8f0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     }
 
     .glass-card {
-      background-color: rgba(13, 17, 23, 0.85);
+      background-color: rgba(22, 29, 40, 0.85);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(196, 164, 108, 0.25);
       box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
@@ -39,7 +39,7 @@
 
     .primary-btn {
       background-color: #c4a46c;
-      color: #0a0c10;
+      color: #202733;
       font-weight: 700;
       transition: all 0.2s ease-in-out;
     }
@@ -69,7 +69,7 @@
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0a0c10;
+      background: #202733;
     }
     ::-webkit-scrollbar-thumb {
       background: #1e293b;
@@ -80,10 +80,10 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#0a0c10] text-[#e2e8f0]">
+<body class="min-h-screen bg-[#202733] text-[#e2e8f0]">
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0a0c10]/90 border-b border-slate-800/80">
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#202733]/90 border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5">
         <img src="marca.png" alt="TRACT Contabilidade" class="h-8 md:h-10 w-auto object-contain" onError="this.src='marca.png'" />
@@ -242,12 +242,12 @@
             <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
               Regime Tributário Atual
             </label>
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 id="btn-regime-cpf"
                 onclick="setRegime('cpf')"
-                class="py-2.5 px-2 text-xs font-semibold rounded-sm border transition-all cursor-pointer bg-[#c4a46c] border-[#c4a46c] text-[#0a0c10] font-bold shadow-lg"
+                class="py-2 px-2 text-[11px] font-semibold rounded-sm border transition-all cursor-pointer bg-[#c4a46c] border-[#c4a46c] text-[#0a0c10] font-bold shadow-lg"
               >
                 Pessoa Física (CPF)
               </button>
@@ -255,15 +255,23 @@
                 type="button"
                 id="btn-regime-sua"
                 onclick="setRegime('sua_simples')"
-                class="py-2.5 px-2 text-xs font-semibold rounded-sm border transition-all cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
+                class="py-2 px-2 text-[11px] font-semibold rounded-sm border transition-all cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
               >
-                SUA / Simples
+                SUA / Simples Padrão
+              </button>
+              <button
+                type="button"
+                id="btn-regime-sua-hibrido"
+                onclick="setRegime('sua_hibrido')"
+                class="py-2 px-2 text-[11px] font-semibold rounded-sm border transition-all cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
+              >
+                SUA / Simples Híbrido
               </button>
               <button
                 type="button"
                 id="btn-regime-presumido"
                 onclick="setRegime('presumido')"
-                class="py-2.5 px-2 text-xs font-semibold rounded-sm border transition-all cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
+                class="py-2 px-2 text-[11px] font-semibold rounded-sm border transition-all cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
               >
                 Lucro Presumido
               </button>
@@ -317,20 +325,34 @@
                 </div>
               </div>
 
-              <!-- SUA Simples -->
-              <div class="p-3 rounded-sm bg-[#c4a46c]/10 border border-[#c4a46c]/40 flex justify-between items-center relative overflow-hidden">
+              <!-- SUA Simples Padrão -->
+              <div id="card-sua-padrao" class="p-3 rounded-sm bg-[#c4a46c]/10 border border-[#c4a46c]/40 flex justify-between items-center relative overflow-hidden transition-all">
                 <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#c4a46c]"></div>
                 <div>
                   <span class="text-xs font-bold text-[#c4a46c] block flex items-center gap-1.5 uppercase tracking-wider">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#c4a46c]"></i> Sociedade Unipessoal (SUA) - Simples (Anexo IV)
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#c4a46c]"></i> Sociedade Unipessoal (SUA) - Simples Padrão (DAS)
                   </span>
                   <span class="text-[10px] text-slate-400">
-                    A partir de 4,5% com benefício OAB (-30% alíquota IVA)
+                    Menor imposto direto (~4,5% a 12,5%) | Crédito B2B reduzido (~2,1%)
                   </span>
                 </div>
                 <div class="text-right">
                   <span id="sim-sua-monthly" class="text-base font-bold text-[#c4a46c] block font-mono">R$ 0 /mês</span>
                   <span id="sim-sua-rate" class="text-[10px] font-mono text-[#c4a46c]">~0% do bruto</span>
+                </div>
+              </div>
+
+              <!-- SUA Simples Híbrido -->
+              <div id="card-sua-hibrido" class="p-3 rounded-sm bg-slate-900 border border-slate-800 flex justify-between items-center transition-all">
+                <div>
+                  <span class="text-xs font-semibold text-amber-300 block flex items-center gap-1.5">
+                    Sociedade Unipessoal (SUA) - Simples Híbrido
+                  </span>
+                  <span class="text-[10px] text-amber-200/80">IBS/CBS por fora (18,55%) | Crédito B2B CHEIO para clientes PJ</span>
+                </div>
+                <div class="text-right">
+                  <span id="sim-sua-hibrido-monthly" class="text-sm font-bold text-amber-300 block font-mono">R$ 0 /mês</span>
+                  <span id="sim-sua-hibrido-rate" class="text-[10px] font-mono text-amber-400">~21.0% do bruto</span>
                 </div>
               </div>
 
@@ -390,7 +412,7 @@
         <div class="shrink-0 flex flex-col items-center sm:items-start mx-auto sm:mx-0">
           <div class="relative">
             <div class="w-36 h-44 sm:w-48 sm:h-56 md:w-56 md:h-64 rounded-sm overflow-hidden bg-slate-800 relative z-10 border border-slate-700 shadow-2xl">
-              <img src="foto.png" alt="Harnoel Lier" class="w-full h-full object-cover object-top filter contrast-105 grayscale hover:grayscale-0 transition-all duration-500" onError="if(this.src.indexOf('foto.png')!==-1){this.src='/foto.png'}else{this.src='Foto.png'}" />
+              <img src="foto.png" alt="Harnoel Lier" class="w-full h-full object-cover object-top filter contrast-105 grayscale hover:grayscale-0 transition-all duration-500" onError="if(this.src.indexOf('foto.png')!==-1){this.src='foto.png'}else{this.src='foto.png'}" />
             </div>
             <div class="absolute inset-0 border border-[#c4a46c] translate-x-2 translate-y-2 sm:translate-x-3 sm:translate-y-3 z-0 pointer-events-none"></div>
             <div class="absolute -bottom-3 -right-2 bg-[#c4a46c] px-2 py-1.5 sm:p-2.5 rounded-sm z-20 shadow-xl flex items-center gap-1.5 text-[10px] sm:text-xs font-bold text-[#0a0c10]">
@@ -1242,13 +1264,20 @@
     function setRegime(regime) {
       simCurrentRegime = regime;
 
-      ['cpf', 'sua', 'presumido'].forEach(r => {
-        const btn = document.getElementById(`btn-regime-${r}`);
+      const regimesMap = [
+        { key: 'cpf', id: 'btn-regime-cpf' },
+        { key: 'sua_simples', id: 'btn-regime-sua' },
+        { key: 'sua_hibrido', id: 'btn-regime-sua-hibrido' },
+        { key: 'presumido', id: 'btn-regime-presumido' }
+      ];
+
+      regimesMap.forEach(r => {
+        const btn = document.getElementById(r.id);
         if (btn) {
-          if ((r === 'cpf' && regime === 'cpf') || (r === 'sua' && regime === 'sua_simples') || (r === 'presumido' && regime === 'presumido')) {
-            btn.className = "py-2.5 px-2 text-xs font-semibold rounded-sm border transition-all cursor-pointer bg-[#c4a46c] border-[#c4a46c] text-[#0a0c10] font-bold shadow-lg";
+          if (r.key === regime) {
+            btn.className = "py-2 px-2 text-[11px] font-semibold rounded-sm border transition-all cursor-pointer bg-[#c4a46c] border-[#c4a46c] text-[#0a0c10] font-bold shadow-lg";
           } else {
-            btn.className = "py-2.5 px-2 text-xs font-semibold rounded-sm border transition-all cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200";
+            btn.className = "py-2 px-2 text-[11px] font-semibold rounded-sm border transition-all cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200";
           }
         }
       });
@@ -1275,7 +1304,7 @@
       const cpfTotalTaxMonthly = cpfIRPF + cpfINSS + cpfIVA;
       const cpfEffectiveRate = (cpfTotalTaxMonthly / billing) * 100;
 
-      // 2. SUA Simples
+      // 2. SUA Simples Padrão
       let suaRate = 4.5;
       if (yearlyBilling > 180000) suaRate = 6.5;
       if (yearlyBilling > 360000) suaRate = 7.8;
@@ -1283,7 +1312,11 @@
       if (yearlyBilling > 1800000) suaRate = 12.5;
       const suaTaxMonthly = billing * (suaRate / 100);
 
-      // 3. Lucro Presumido
+      // 3. SUA Simples Híbrido (18,55% CBS/IBS + 2,5% IRPJ/CSLL)
+      const suaHibridoRate = 18.55 + 2.5;
+      const suaHibridoTaxMonthly = billing * (suaHibridoRate / 100);
+
+      // 4. Lucro Presumido
       const presumidoTaxMonthly = billing * 0.145;
 
       // Current Tax based on selection
@@ -1294,15 +1327,19 @@
       if (simCurrentRegime === 'cpf') {
         currentMonthlyTax = cpfTotalTaxMonthly;
         savingsLabel = 'Economia Estimada na Migração (CPF → SUA)';
-        savingsSublabel = 'Redução de até 70% na carga tributária migrando para o CNPJ de Sociedade Unipessoal.';
+        savingsSublabel = 'Redução na carga tributária ao migrar para a Sociedade Unipessoal no Simples Padrão.';
       } else if (simCurrentRegime === 'sua_simples') {
         currentMonthlyTax = suaTaxMonthly;
-        savingsLabel = 'Economia Atualizada no Simples / SUA';
-        savingsSublabel = 'Você já está no regime de menor alíquota direta. A otimização foca na tomada de crédito para clientes B2B.';
+        savingsLabel = 'Economia Atualizada no Simples Padrão vs CPF';
+        savingsSublabel = 'Você já está no regime de menor imposto direto! Esta é a economia anual em relação ao CPF.';
+      } else if (simCurrentRegime === 'sua_hibrido') {
+        currentMonthlyTax = suaHibridoTaxMonthly;
+        savingsLabel = 'Comparativo do Simples Híbrido vs CPF';
+        savingsSublabel = 'Economia em relação ao CPF garantindo crédito fiscal integral de 18,55% para seus clientes B2B.';
       } else if (simCurrentRegime === 'presumido') {
         currentMonthlyTax = presumidoTaxMonthly;
-        savingsLabel = 'Diferença de Carga (Presumido vs. SUA)';
-        savingsSublabel = 'Comparativo de custo direto. Note que no Presumido seus clientes PJ aproveitam crédito total de 18,55%.';
+        savingsLabel = 'Diferença de Carga (Presumido vs. SUA Simples)';
+        savingsSublabel = 'Economia em tributos diretos ao optar pelo Simples Padrão em vez do Lucro Presumido.';
       }
 
       const targetMonthlyTax = suaTaxMonthly;
@@ -1312,15 +1349,53 @@
       const splitPaymentMonthly = billing * 0.1855;
       const netReceivedMonthly = billing - splitPaymentMonthly;
 
-      const b2bCreditGenerated = (billing * (b2b / 100)) * 0.1855;
+      // B2B Credit Analysis based on selected Regime
+      const b2bBilling = billing * (b2b / 100);
+      const b2bCreditPresumido = b2bBilling * 0.1855;
+      const b2bCreditSimples = b2bBilling * 0.021;
 
-      // Update Badges
-      const badgeCpf = document.getElementById('badge-cpf');
-      const badgeSua = document.getElementById('badge-sua');
-      const badgePresumido = document.getElementById('badge-presumido');
-      if (badgeCpf) badgeCpf.classList.toggle('hidden', simCurrentRegime !== 'cpf');
-      if (badgeSua) badgeSua.classList.toggle('hidden', simCurrentRegime !== 'sua_simples');
-      if (badgePresumido) badgePresumido.classList.toggle('hidden', simCurrentRegime !== 'presumido');
+      let activeB2bCredit = b2bCreditPresumido;
+      let b2bTipText = '';
+
+      if (simCurrentRegime === 'cpf') {
+        activeB2bCredit = 0;
+        b2bTipText = b2b > 0
+          ? `⚠️ No CPF, você gera R$ 0 de crédito fiscal para empresas. Migrando para o CNPJ (SUA Híbrido ou Presumido), seus clientes PJ abateriam até R$ ${Math.round(b2bCreditPresumido).toLocaleString('pt-BR')}/mês do IVA.`
+          : `💡 No CPF não há geração de crédito fiscal para empresas B2B.`;
+      } else if (simCurrentRegime === 'sua_simples') {
+        activeB2bCredit = b2bCreditSimples;
+        b2bTipText = b2b > 0
+          ? `💡 No Simples Padrão (DAS), seus clientes PJ abatem R$ ${Math.round(b2bCreditSimples).toLocaleString('pt-BR')}/mês de crédito. Para oferecer crédito cheio de R$ ${Math.round(b2bCreditPresumido).toLocaleString('pt-BR')}/mês, a opção é o Simples Híbrido.`
+          : `💡 Foco em clientes Pessoa Física (${100 - b2b}% B2C). O Simples Padrão (DAS) é o regime mais vantajoso e direto.`;
+      } else if (simCurrentRegime === 'sua_hibrido') {
+        activeB2bCredit = b2bCreditPresumido;
+        b2bTipText = b2b > 0
+          ? `✨ Excelente para B2B! No Simples Híbrido, seus clientes PJ abatem crédito CHEIO de R$ ${Math.round(b2bCreditPresumido).toLocaleString('pt-BR')}/mês (18,55%), igualando sua competitividade ao Lucro Presumido.`
+          : `💡 No Simples Híbrido com foco em B2C, a carga direta é maior (~21%). Recomendado para escritórios com alta demanda B2B.`;
+      } else {
+        activeB2bCredit = b2bCreditPresumido;
+        b2bTipText = b2b > 0
+          ? `💡 No Lucro Presumido, seus clientes empresas abatem R$ ${Math.round(b2bCreditPresumido).toLocaleString('pt-BR')}/mês de crédito integral (18,55% do honorário B2B).`
+          : `💡 Com foco em B2C (${100 - b2b}%), o Lucro Presumido gera imposto direto maior sem vantagem de crédito B2B.`;
+      }
+
+      // Highlight active result card
+      const cardSuaPadrao = document.getElementById('card-sua-padrao');
+      const cardSuaHibrido = document.getElementById('card-sua-hibrido');
+      if (cardSuaPadrao) {
+        if (simCurrentRegime === 'sua_simples') {
+          cardSuaPadrao.className = "p-3 rounded-sm bg-[#c4a46c]/20 border border-[#c4a46c] ring-1 ring-[#c4a46c]/50 flex justify-between items-center relative overflow-hidden transition-all";
+        } else {
+          cardSuaPadrao.className = "p-3 rounded-sm bg-[#c4a46c]/10 border border-[#c4a46c]/40 flex justify-between items-center relative overflow-hidden transition-all";
+        }
+      }
+      if (cardSuaHibrido) {
+        if (simCurrentRegime === 'sua_hibrido') {
+          cardSuaHibrido.className = "p-3 rounded-sm bg-amber-950/40 border border-amber-500/60 ring-1 ring-amber-500/50 flex justify-between items-center transition-all";
+        } else {
+          cardSuaHibrido.className = "p-3 rounded-sm bg-slate-900 border border-slate-800 flex justify-between items-center transition-all";
+        }
+      }
 
       // Update Values in DOM
       const elemCpfM = document.getElementById('sim-cpf-monthly');
@@ -1332,6 +1407,11 @@
       const elemSuaR = document.getElementById('sim-sua-rate');
       if (elemSuaM) elemSuaM.innerText = `R$ ${Math.round(suaTaxMonthly).toLocaleString('pt-BR')} /mês`;
       if (elemSuaR) elemSuaR.innerText = `~${suaRate}% do bruto`;
+
+      const elemSuaHibM = document.getElementById('sim-sua-hibrido-monthly');
+      const elemSuaHibR = document.getElementById('sim-sua-hibrido-rate');
+      if (elemSuaHibM) elemSuaHibM.innerText = `R$ ${Math.round(suaHibridoTaxMonthly).toLocaleString('pt-BR')} /mês`;
+      if (elemSuaHibR) elemSuaHibR.innerText = `~${suaHibridoRate.toFixed(1)}% do bruto`;
 
       const elemPresM = document.getElementById('sim-presumido-monthly');
       if (elemPresM) elemPresM.innerText = `R$ ${Math.round(presumidoTaxMonthly).toLocaleString('pt-BR')} /mês`;
@@ -1351,15 +1431,11 @@
       if (elemSavVal) elemSavVal.innerText = `R$ ${Math.round(yearlySavings).toLocaleString('pt-BR')} /ano`;
 
       const elemB2bCredit = document.getElementById('sim-b2b-credit-val');
-      if (elemB2bCredit) elemB2bCredit.innerText = `R$ ${Math.round(b2bCreditGenerated).toLocaleString('pt-BR')}/mês`;
+      if (elemB2bCredit) elemB2bCredit.innerText = `R$ ${Math.round(activeB2bCredit).toLocaleString('pt-BR')}/mês`;
 
       const tip = document.getElementById('sim-b2b-tip');
       if (tip) {
-        if (b2b > 50) {
-          tip.innerText = `💡 Com ${b2b}% de clientes PJ, o repasse de crédito do IVA (R$ ${Math.round(b2bCreditGenerated).toLocaleString('pt-BR')}/mês) torna sua banca extremamente competitiva.`;
-        } else {
-          tip.innerText = `💡 Com a maioria B2C (${100 - b2b}% pessoas físicas), a prioridade é minimizar o imposto direto via Sociedade Unipessoal (Simples).`;
-        }
+        tip.innerText = b2bTipText;
       }
     }
 
